@@ -194,6 +194,17 @@ nav:
             - 任务中心模块: api/fei-task-center.md
             - 账户计费面板模块: api/fei-account-billing-panel.md
   - AI应用:
+    - 🤖 Agent 接入教程:
+      - 接入总览: apps/agent/index.md
+      - OpenClaw: apps/agent/openclaw.md
+      - HermesAgents: apps/agent/hermes-agents.md
+      - Claude CLI: apps/agent/claude-cli.md
+      - Claude Desktop: apps/agent/claude-desktop.md
+      - WorkBuddy: apps/agent/workbuddy.md
+      - Cherry Studio: apps/agent/cherry-studio.md
+      - OpenCode: apps/agent/opencode.md
+      - Codex++: apps/agent/codex-plus-plus.md
+      - CC Switch: apps/agent/cc-switch.md
     - 🍒 Cherry Studio - 桌面 AI 客户端: apps/cherry-studio.md
     - 📦 LangBot - 即时通信机器人开发平台: apps/langbot.md
     - 📱 Factory Droid CLI - AI 命令行开发工具: apps/factory-droid-cli.md
@@ -284,6 +295,8 @@ plugins:
             前端接口: "Frontend APIs"
             敬请期待: "Coming Soon"
             AI应用: "AI Applications"
+            "🤖 Agent 接入教程": "🤖 Agent Integration Guides"
+            接入总览: "Integration Overview"
             "🍒 Cherry Studio - 桌面 AI 客户端": "🍒 Cherry Studio - Desktop AI Client"
             "📦 LangBot - 即时通信机器人开发平台": "📦 LangBot - IM Bot Development Platform"
             "📱 Factory Droid CLI - AI 命令行开发工具": "📱 Factory Droid CLI - AI Command Line Tool"
@@ -386,6 +399,8 @@ plugins:
             前端接口: "フロントエンドAPI"
             敬请期待: "近日公開"
             AI应用: "AIアプリケーション"
+            "🤖 Agent 接入教程": "🤖 Agent 連携ガイド"
+            接入总览: "連携概要"
             "🍒 Cherry Studio - 桌面 AI 客户端": "🍒 Cherry Studio - デスクトップAIクライアント"
             "📦 LangBot - 即时通信机器人开发平台": "📦 LangBot - IMボット開発プラットフォーム"
             "📱 Factory Droid CLI - AI 命令行开发工具": "📱 Factory Droid CLI - AIコマンドラインツール"
@@ -466,6 +481,12 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
+
+extra_css:
+  - stylesheets/agent-guides.css
+
+extra_javascript:
+  - javascripts/agent-guides.js
 
 watch:
   - newapi/overrides

@@ -1,0 +1,121 @@
+.agent-step-timeline {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.agent-step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--md-default-bg-color) 96%, #6366f1 4%), var(--md-default-bg-color));
+  box-shadow: 0 18px 45px rgb(15 23 42 / 8%);
+  opacity: 0;
+  transform: translateY(2rem) scale(0.985);
+  transition:
+    opacity 600ms ease var(--agent-delay, 0ms),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--agent-delay, 0ms),
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.agent-step-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 16%) 45%, transparent 65%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-120%);
+}
+
+.agent-step-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.agent-step-card.is-visible::after {
+  animation: agent-step-shine 1.2s ease calc(var(--agent-delay, 0ms) + 220ms) 1;
+}
+
+.agent-step-card:hover {
+  border-color: color-mix(in srgb, #6366f1 42%, transparent);
+  box-shadow: 0 22px 55px rgb(79 70 229 / 14%);
+}
+
+.agent-step-number {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 10px 25px rgb(99 102 241 / 28%);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.agent-step-copy h3 {
+  margin: 0.1rem 0 0.35rem;
+}
+
+.agent-step-copy p {
+  margin: 0;
+  color: var(--md-default-fg-color--light);
+}
+
+.agent-step-media {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+}
+
+.agent-step-media img {
+  display: block;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 10%, transparent);
+  border-radius: 1rem;
+  background: #f6f7fb;
+  box-shadow: 0 14px 34px rgb(15 23 42 / 10%);
+}
+
+.agent-step-media figcaption {
+  margin-top: 0.65rem;
+  color: var(--md-default-fg-color--lighter);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+@keyframes agent-step-shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (min-width: 60rem) {
+  .agent-step-card {
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(24rem, 1.3fr);
+    align-items: center;
+  }
+
+  .agent-step-media {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-step-card,
+  .agent-step-card::after {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
